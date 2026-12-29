@@ -426,6 +426,8 @@ html { scrollbar-color: var(--axis) transparent; }
   .nav .go .ic { width: 26px; height: 26px; }
   #toast { z-index: 23; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); width: max-content; }
 }
+/* small phones: long page names go on two lines */
+@media (max-width: 374px) { .links button { gap: 6px; padding: 0 8px; white-space: normal; line-height: 1.2; letter-spacing: -.02em; } .links.open { padding: 10px; } }
 /* narrow headers: words first, picture underneath. The reports header holds four figures, so it stacks sooner. */
 @media (max-width: 1120px) {
   .band { min-height: 0; padding-bottom: 200px; gap: 16px; }
@@ -696,6 +698,7 @@ html { scrollbar-color: var(--axis) transparent; }
   .bud-main { padding: 20px 18px; border-radius: 22px; } .bud-side { width: 100%; justify-content: space-between; }
   .bud-card, .goal, .addcard { flex-basis: 100%; } .goal { padding: 18px; } .goal-ring { width: 124px; }
 }
+@media (max-width: 374px), (min-width: 821px) and (max-width: 1000px) { .debt-foot { flex-wrap: wrap; } .debt-foot .due { flex: 1 0 100%; } }
 
 /* Daily and weekly limits */
 .limits .list-h .plain { margin-left: auto; }
@@ -1029,13 +1032,16 @@ dialog.deck { width: min(1200px, 100vw); max-width: 100vw; max-height: 100dvh; m
 @keyframes pk-deal { from { transform: translateY(260px) rotate(12deg); opacity: 0; } }
 @keyframes pk-open { from { transform: scale(.94); opacity: .4; } }
 @keyframes pk-leaf { from { transform: rotateY(120deg); } }
-@media (max-width: 1000px) { .shelf { gap: 14px; } .cover { margin: 0 8px; padding-left: 18px; } .cover b { font-size: 26px; } .cover-in { padding: 18px 14px; } .spread { grid-template-columns: 1fr; } .leaf.l, .leaf.r { border-radius: 8px; box-shadow: none; } .motion .turning .leaf.l { animation: none; } }
+@media (max-width: 1200px) { .shelf { gap: 14px; } .cover { margin: 0 8px; padding-left: 18px; } .cover b { font-size: 26px; } .cover-in { padding: 18px 14px; } }
+@media (max-width: 1000px) { .spread { grid-template-columns: 1fr; } .leaf.l, .leaf.r { border-radius: 8px; box-shadow: none; } .motion .turning .leaf.l { animation: none; } }
 @media (max-width: 700px) {
   .shelf { grid-template-columns: 1fr; gap: 22px; background: none; padding: 0; } .cover { margin: 0 12px 0 0; padding-left: 24px; } .cover-in { grid-template-columns: 116px 1fr; grid-template-rows: auto 1fr auto; column-gap: 14px; } .cover-art { grid-row: 1 / 4; aspect-ratio: 3/4; } .cover b, .cover-line, .cover-n { padding-inline: 0; } .cover b { padding-top: 2px; }
   .packs { padding: 22px 18px; } .packs-l { width: 100%; justify-content: space-around; gap: 16px; } .pack { width: 104px; } .packs-t h2 { font-size: 28px; }
   .marks { padding: 0 8px; } .marks button { flex: 1; padding: 9px 8px 11px; font-size: 15px; } .spread { padding: 8px; } .leaf { padding: 10px 8px; } .fam { gap: 7px; } .pocket { padding: 5px; } .mini-name b { font-size: 14px; letter-spacing: -.02em; } .mini-name .cmark { display: none; }
   .deck-one { gap: 6px; } .deck h2 { font-size: 26px; }
 }
+@media (max-width: 374px) { .cover-in { grid-template-columns: 96px 1fr; } }
+@media (max-width: 374px), (min-width: 821px) and (max-width: 900px) { .cover b { font-size: 23px; } }
 /* ===== Daily streak ===== */
 .flame, .flame svg { display: block; width: 100%; overflow: visible; }
 .st-panel, .st-hero { --st: var(--raised); background: var(--st); border-radius: 26px; padding: 20px 28px 20px 20px; display: grid; grid-template-columns: 124px minmax(0, 1fr) auto; align-items: center; gap: 12px 24px; }
@@ -1111,6 +1117,9 @@ dialog.deck { width: min(1200px, 100vw); max-width: 100vw; max-height: 100dvh; m
   .deck-deal:not(.n1) :is(.tcg-text, .tcg-foot, .tcg-type span:first-child) { display: none; } .deck-deal:not(.n1) .tcg-type { justify-content: center; font-size: 14px; } .deck-deal:not(.n1) .tcg-top strong { font-size: 16px; }
   .deck .row { position: sticky; bottom: 0; z-index: 3; }
 }
+/* Small phones: the main button gets its own line. On the bar, Add sits a little right of the middle so the longer names on the left fit. */
+@media (max-width: 374px) { .foot .row:has(> :nth-child(3)) { flex-wrap: wrap; } .foot .row:has(> :nth-child(3)) > .go { flex: 1 0 100%; } }
+@media (max-width: 359px) { .tabs { grid-template-columns: 66fr 88fr 60fr 62fr 40fr; padding-inline: 2px; } .nav .go { left: calc(2px + (100vw - 4px) * .582); } }
 @media (max-width: 700px) { .cover-new { top: -20px; } }
 /* Phone: a thin edge so empty fields can be seen, mostly in dark */
 @media (max-width: 820px) { .dlg :is(select, textarea, input:not([type=radio], [type=checkbox], #amt)) { box-shadow: inset 0 0 0 1px var(--axis); } }
@@ -1179,6 +1188,7 @@ dialog.deck { width: min(1200px, 100vw); max-width: 100vw; max-height: 100dvh; m
 @media (min-width: 621px) and (max-width: 1120px) { [data-page=cal] main .band:not(.hero-band) { padding-bottom: 222px; } }
 @media (max-width: 620px) { .cards-on .day { margin: -2px -4px 4px; padding: 11px 8px 18px 14px; } }
 @media print { .cards-on .day, .cal > span, .bills .bill { mask: none !important; } }
+@media (max-width: 374px) { .cal > span { padding-inline: 0; } }
 /* Characters in 3D */
 .as { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 28px; background: none; color: #fff; touch-action: manipulation; }
 .as canvas { display: block; width: 100%; height: 100%; }
@@ -1690,18 +1700,20 @@ function clean(raw) {
   return s;
 }
 
-let loadFailed = false;
+let loadFailed = '', unread = ''; // loadFailed: 'blocked' (no storage), 'aside' (unreadable, a copy is kept) or 'full' (unreadable, no room for a copy)
 function load() {
   let text = null;
-  try { text = localStorage.getItem(KEY); } catch { loadFailed = true; return warn('This browser is blocking storage, so nothing can be saved here. Try Chrome or Edge.'); }
+  try { text = localStorage.getItem(KEY); } catch { loadFailed = 'blocked'; return warn('This browser is blocking storage, so nothing can be saved here. Try Chrome or Edge.'); }
   if (!text) return;
   try { S = clean(JSON.parse(text)); }
   catch {
-    loadFailed = true;
-    try { localStorage.setItem(KEY + '-unreadable-' + Date.now(), text); } catch {}
-    warn('Your saved data could not be read. A copy was set aside. Restore your latest backup below.');
+    unread = text; loadFailed = 'aside'; const copy = KEY + '-unreadable-';
+    try { if (!Object.keys(localStorage).some(k => k.startsWith(copy) && localStorage.getItem(k) === text)) localStorage.setItem(copy + Date.now(), text); } catch { loadFailed = 'full'; }
+    warn('Your saved data could not be read. ' + (loadFailed === 'full' ? 'Download it, then restore' : 'A copy was set aside. Restore') + ' your latest backup below.');
   }
 }
+/** What another tab has saved by now, or null. */
+function savedNow() { if (CLOUD) return null; try { return clean(JSON.parse(localStorage.getItem(KEY))); } catch { return null; } }
 function store() {
   if (CLOUD) return cloudStore();
   try { localStorage.setItem(KEY, JSON.stringify(S)); if (!loadFailed) $('alert').hidden = true; }
@@ -1739,10 +1751,13 @@ async function shrink(file) {
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
   return c.toDataURL('image/jpeg', 0.8);
 }
+/** Only receipts unused at the start and still unused 15 seconds later, when Undo in another tab is over. */
 async function dropUnusedPhotos() {
   try {
-    const used = new Set(S.tx.filter(t => t.photo).map(t => t.id)), keys = await photos('readonly', s => s.getAllKeys());
-    const gone = keys.filter(k => !used.has(k)); if (gone.length) await photos('readwrite', s => { gone.forEach(k => s.delete(k)); });
+    const unused = keys => { const used = new Set(S.tx.filter(t => t.photo).map(t => t.id)); return keys.filter(k => !used.has(k)); };
+    const first = unused(await photos('readonly', s => s.getAllKeys())); if (!first.length) return;
+    await new Promise(r => setTimeout(r, 15000));
+    const gone = unused(first); if (gone.length) await photos('readwrite', s => { gone.forEach(k => s.delete(k)); });
   } catch {}
 }
 
@@ -2102,6 +2117,7 @@ DRAW.home = () => {
         : [el('span', {}, 'Budget'), el('strong', {}, 'Not set'), el('p', {}, 'Set one to see how much you can spend each day.'), btn('Set a budget', editBudget, { class: 'plain h-solid' })]),
       stat('trending-up', 'green', 'Income', money(income)), stat('piggy-bank', 'blue', 'Left over', money(income - spent)), stat('wallet', 'slate', 'In all accounts', money(worth()))),
     month === ym(now) && streakPanel(),
+    FRIEND && !first && S.accounts.every(a => !a.start) && el('div', { class: 'bar-note' }, 'Your accounts start at 0. Enter what you had, so your balances are right.', btn('Open accounts', () => go('acc'), { key: 'homeacc' })),
     cardsWon().length > 0 && el('div', { class: 'bar-note' }, cardsWon().length === 1 ? 'You won a card. Open the pack to see it.' : 'You won ' + cardsWon().length + ' cards. Open the packs to see them.', btn('Card collection', () => { cardBook = ''; go('cards'); }, { key: 'homecards' })),
     !first && FX.slot('ticker'),
     current && (S.dayLimit || S.weekLimit) > 0 && limitCards(),
@@ -2211,8 +2227,9 @@ DRAW.cal = () => {
     return { id, items, out: total(items, 'out'), inc: total(items, 'in'), bills: bills[id] || [] };
   });
   const over = d => S.dayLimit > 0 && d.out > S.dayLimit + 0.005;
-  const max = Math.max(...days.map(d => d.out)), big = max > 0 && days.find(d => d.out === max), past = days.filter(d => d.id <= now), free = past.filter(d => !d.out).length;
-  const stats = [max > 0 && ['Spent', money(total(list, 'out'))], big && ['Biggest day, ' + show(big.id), money(max)], past.length > 0 && ['Days without spending', free + ' of ' + past.length]].filter(Boolean);
+  const max = Math.max(...days.map(d => d.out)), big = max > 0 && days.find(d => d.out === max), since = S.tx.reduce((m, t) => t.date < m ? t.date : m, '9999'), past = days.filter(d => d.id >= since && d.id <= now), // counted from the first record
+     free = past.filter(d => !d.out).length;
+  const stats = [max > 0 && ['Spent', money(total(list, 'out'))], big && ['Biggest day, ' + show(big.id), money(max)], month <= ym(now) && ['Days without spending', past.length ? free + ' of ' + past.length : 'No records yet']].filter(Boolean);
   const cell = d => {
     const colors = byCat(d.items).slice(0, 4).map(([c]) => catLook(c).color), name = show(d.id, { weekday: 'long', day: 'numeric', month: 'long' });
     const text = [name, d.out && money(d.out) + ' spent', over(d) && 'over your daily limit', d.inc && money(d.inc) + ' received', ...d.bills.map(r => r.name + ' due')].filter(Boolean).join(', ');
@@ -2284,15 +2301,21 @@ DRAW.budget = () => {
 
 
 /* ---------- Accounts ---------- */
+const GONE = 'This account no longer exists. Close this window and open it again.';
 function editAccount(a) {
   const used = a && (S.tx.some(t => t.acc === a.id || t.to === a.id) || S.repeating.some(r => r.acc === a.id));
   form(a ? 'Edit account' : 'New account', [
     { k: 'name', label: 'Name, such as Cash or Bank', required: true }, { k: 'cur', label: 'Currency', type: 'select', options: curOptions(), hint: used ? 'Changing this keeps the numbers and changes only the currency.' : '' },
     { k: 'rate', type: 'rate', of: 'cur' }, { k: 'start', label: 'Balance when you started tracking', type: 'money', negative: true }, a && { k: 'closed', label: 'Closed (hide it when adding)', type: 'check' }
   ], a ? { ...a, start: a.start || '' } : { cur: S.main }, v => {
+    if (a && !acc(a.id)) return GONE;
     if (v.closed && !S.accounts.some(x => !x.closed && x.id !== a.id)) return 'Keep at least one open account.';
     change(() => { if (v.cur !== S.main) S.rates[v.cur] = v.rate; const n = { id: a?.id || newId(), name: v.name, cur: v.cur, start: v.start || 0, closed: !!v.closed }; put(S.accounts, n); }, 'Account saved');
-  }, a && !used && S.accounts.filter(x => !x.closed && x.id !== a.id).length ? () => change(() => drop(S.accounts, a.id), 'Account deleted') : null);
+  }, a && !used && S.accounts.filter(x => !x.closed && x.id !== a.id).length ? () => {
+    // checked again: another tab may have started using it, or deleted the others
+    if (S.tx.some(t => t.acc === a.id || t.to === a.id) || S.repeating.some(r => r.acc === a.id) || !S.accounts.some(x => !x.closed && x.id !== a.id)) return toast('This account is now in use or is the only open one, so it was not deleted.');
+    change(() => drop(S.accounts, a.id), 'Account deleted');
+  } : null);
 }
 /* Guilloche: the fine looping line work engraved on banknotes. One wave is wound round a circle many times, turned a little each time. */
 const NOTE_INKS = [['#0b5a5f', '#127a82'], ['#38368c', '#5653bd'], ['#15489c', '#2b67c9'], ['#0d5a46', '#167a5c'], ['#5f2a72', '#8a4699']];
@@ -2353,17 +2376,23 @@ function dueLine(r) {
     el('span', { class: 'row' }, btn('Record', () => change(() => { recordDue(find()); markDay(); }, r.name + ' recorded'), { class: 'plain small', 'aria-label': 'Record ' + r.name }), btn('Skip', () => change(() => { const x = find(); x.next = advance(x.next, x.freq, x.anchor); }, r.name + ' skipped'), { class: 'plain small', 'aria-label': 'Skip ' + r.name })));
 }
 function editRepeating(r) {
+  const nowNote = el('span');
   form(r ? 'Edit repeating item' : 'New repeating item', [
     { k: 'name', label: 'Name, such as Rent or Netflix', required: true }, { k: 'type', label: 'Type', type: 'select', options: [['out', 'Spending'], ['in', 'Income']] },
     { k: 'amount', label: 'Amount, in the account’s currency', type: 'money', required: true }, { k: 'acc', label: 'Account', type: 'select', options: openAccounts(r?.acc).map(a => [a.id, a.name + ' (' + a.cur + ')']) },
-    { k: 'cat', label: 'Category', type: 'select', options: [['', 'Uncategorised'], ...S.categories.map(c => [c.id, c.name + (c.type === 'in' ? ' (income)' : '')])] },
-    { k: 'freq', label: 'How often', type: 'select', options: Object.entries(FREQ) }, { k: 'next', label: 'Next date', type: 'date', required: true },
+    { k: 'cat', label: 'Category', type: 'select', options: [['', r ? 'Uncategorised' : 'Pick a category'], ...S.categories.map(c => [c.id, c.name + (c.type === 'in' ? ' (income)' : '')])] },
+    { k: 'freq', label: 'How often', type: 'select', options: Object.entries(FREQ) }, { k: 'next', label: 'Next date', type: 'date', required: true, hint: nowNote },
     { k: 'auto', label: 'Add it automatically on the day', type: 'check' }, { k: 'paused', label: 'Paused', type: 'check' }
   ], r || { type: 'out', freq: 'month', next: today(), auto: true, acc: openAccounts()[0].id, cat: '' }, v => {
-    if (v.cat && S.categories.find(c => c.id === v.cat).type !== v.type) return 'Pick a category that matches the type.';
-    change(() => put(S.repeating, { id: r?.id || newId(), name: v.name, type: v.type, amount: v.amount, acc: v.acc, cat: v.cat, freq: v.freq, next: v.next, anchor: r && r.next === v.next ? r.anchor : +v.next.slice(8), auto: v.auto, paused: v.paused }), 'Saved', false);
+    if (!acc(v.acc)) return GONE;
+    if (!r && !v.cat && catsOf(v.type).length) return 'Pick a category.';
+    if (v.cat && S.categories.find(c => c.id === v.cat)?.type !== v.type) return 'Pick a category that matches the type.';
+    change(() => put(S.repeating, { id: r?.id || newId(), name: v.name, type: v.type, amount: v.amount, acc: v.acc, cat: v.cat, freq: v.freq, next: v.next, anchor: r && r.next === v.next && r.freq === v.freq ? r.anchor : +v.next.slice(8), auto: v.auto, paused: v.paused }), 'Saved', false);
     runRepeating();
   }, r ? () => change(() => drop(S.repeating, r.id), r.name + ' deleted') : null);
+  const box = $('dlg').querySelector('form'), date = box.querySelector('[type=date]'), [auto, paused] = box.querySelectorAll('[type=checkbox]');
+  const note = () => { const d = date.value, on = isDate(d) && d <= today() && auto.checked && !paused.checked; nowNote.parentNode.hidden = !on; nowNote.textContent = !on ? '' : d === today() ? 'This is today, so it is recorded as soon as you save.' : 'This date has passed, so everything due up to today is recorded as soon as you save.'; };
+  box.addEventListener('input', note); note();
 }
 const billPic = r => pic(r.cat ? catLook(r.cat) : { icon: 'repeat', color: r.type === 'in' ? 'green' : 'slate' });
 /** Every bill and income falling in the next 30 days, one column a day. */
@@ -2404,7 +2433,7 @@ function goalLook(g) {
 }
 DRAW.goal = () => {
   if (!S.goals.length) return [band('goal', 'Savings goals', controls(btn('New goal', () => editGoal()))), blank('goal', 'Set a target, such as a trip or an emergency fund, and see how much to put aside each month.', btn('New goal', () => editGoal()))];
-  const saved = S.goals.reduce((s, g) => s + g.saved, 0), target = S.goals.reduce((s, g) => s + g.target, 0), reached = g => g.saved >= g.target - 0.005;
+  const saved = S.goals.reduce((s, g) => s + g.saved, 0), target = S.goals.reduce((s, g) => s + g.target, 0), reached = g => round(g.target - g.saved, S.main) <= 0;
   const card = g => {
     const left = g.target - g.saved, days = g.date ? between(today(), g.date) : 0, done = reached(g), lk = goalLook(g), pct = Math.min(100, g.saved / (g.target || 1) * 100);
     const ring = svg('svg', { viewBox: '0 0 100 100', class: 'ringart', role: 'img', 'aria-label': Math.round(pct) + '% saved' });
@@ -2427,7 +2456,7 @@ function editDebt(d) {
 }
 DRAW.debt = () => {
   if (!S.debts.length) return [band('debt', 'Debts', controls(btn('New debt', () => editDebt()))), blank('debt', 'Keep track of money you borrowed or lent, and who still owes what.', btn('New debt', () => editDebt()))];
-  const left = d => Math.max(0, d.amount - d.paid), sum = dir => S.debts.filter(d => d.dir === dir).reduce((s, d) => s + left(d), 0), net = sum('owed') - sum('owe');
+  const left = d => Math.max(0, round(d.amount - d.paid, S.main)), sum = dir => S.debts.filter(d => d.dir === dir).reduce((s, d) => s + left(d), 0), net = sum('owed') - sum('owe');
   const dueText = d => { const n = d.due ? between(today(), d.due) : 0; return !left(d) ? ['ok', 'Settled'] : !d.due ? ['', 'No due date'] : n < 0 ? ['bad', 'Overdue since ' + show(d.due)] : n <= 7 ? ['warn', n ? 'Due ' + show(d.due) : 'Due today'] : ['', 'Due ' + show(d.due)]; };
   const card = d => {
     const [st, due] = dueText(d), pay = () => form('Payment, ' + d.who, [{ k: 'amount', label: 'Amount paid, in ' + S.main, type: 'money', required: true }], { amount: round(left(d), S.main) }, v => change(() => { S.debts.find(x => x.id === d.id).paid += v.amount; }, 'Payment recorded'));
@@ -2477,11 +2506,11 @@ DRAW.rep = () => {
   let from, to = now;
   if (reportRange === 'year') from = y + '-01'; else if (reportRange === 'last') { from = y - 1 + '-01'; to = y - 1 + '-12'; } else from = reportRange === 'all' ? first : shift(now, 1 - reportRange);
   const months = []; for (let m = from; m <= to; m = shift(m, 1)) months.push(m);
-  const span = (a, b) => S.tx.filter(t => ym(t.date) >= a && ym(t.date) <= b), end = to + '-' + daysIn(to), list = span(from, to);
+  const span = (a, b) => S.tx.filter(t => ym(t.date) >= a && ym(t.date) <= b), end = to === now ? today() : to + '-' + daysIn(to), all = span(from, to), list = all.filter(t => t.date <= end), later = all.length > list.length; // items dated ahead wait for their day
   // Compared only when records cover the whole period before. It is cut at the same day, so a month still running is compared fairly.
   const before = shift(to, -months.length), cut = to === now ? before + '-' + today().slice(8) : before + '-31', prev = reportRange === 'all' || first > shift(from, -months.length) ? [] : span(shift(from, -months.length), before).filter(t => t.date <= cut);
   const spent = total(list, 'out'), income = total(list, 'in'), left = income - spent, was = new Map(byCat(prev)), cats = byCat(list), wasSpent = total(prev, 'out');
-  const start = from > first ? from + '-01' : S.tx.reduce((m, t) => t.date < m && t.date >= from + '-01' ? t.date : m, today()), lastDay = to === now ? today() : end, days = Math.max(1, between(start, lastDay) + 1);
+  const start = from > first ? from + '-01' : S.tx.reduce((m, t) => t.date < m && t.date >= from + '-01' ? t.date : m, today()), days = Math.max(1, between(start, end) + 1);
   const range = select([['3', 'Last 3 months'], ['6', 'Last 6 months'], ['12', 'Last 12 months'], ['year', 'This year'], ['last', 'Last year'], ['all', 'All time']], reportRange, v => { reportRange = v; render(); }, { key: 'range', class: 'plain', 'aria-label': 'Report period' });
   const period = monthName(from) + (from !== to ? ' to ' + monthName(to) : ''), kept = income ? Math.round(left / income * 100) : 0, topCat = cats[0] && catName(cats[0][0]);
   const finding = !list.length ? 'Reports' : income && left > 0.005 ? 'You kept ' + kept + '% of what you earned' : income && left < -0.005 ? 'You spent ' + money(-left) + ' more than you earned' : income ? 'You spent exactly what you earned' : spent ? topCat + ' took the most, ' + Math.round(cats[0][1] / spent * 100) + '% of your spending' : 'No spending in this period';
@@ -2489,19 +2518,19 @@ DRAW.rep = () => {
   const header = el('header', { class: 'band rep-band' }, art('rep'), controls(range, !CLOUD && btn('Print or save as PDF', () => print())),
     el('div', { class: 'rep-lead' }, el('p', { class: 'rep-when' }, list.length ? 'Reports, ' + period : period), el('h1', {}, finding), second && el('p', { class: 'rep-second' }, second),
       list.length > 0 && el('div', { class: 'stats' }, [['Spent', money(spent)], ['Income', money(income)], [left < -0.005 ? 'Short by' : 'Left over', money(Math.abs(left))], ['Average a day', money(round(spent / days, S.main))]].map(([l, v]) => el('div', {}, el('span', {}, l), el('strong', {}, v))))));
-  if (!list.length) return [header, blank('rep', 'Nothing recorded in this period.', btn('Add a transaction', () => txDialog()))];
+  if (!list.length) return [header, blank('rep', later ? 'Nothing up to today. Items dated later count from their day.' : 'Nothing recorded in this period.', btn('Add a transaction', () => txDialog()))];
 
   const week = Array(7).fill(0), seen = Array(7).fill(0), notes = new Map(), tags = new Map(), W = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
   const first7 = (parse(start).getDay() + 6) % 7; for (let i = 0; i < 7; i++) seen[(first7 + i) % 7] = Math.floor(days / 7) + (i < days % 7 ? 1 : 0);
   for (const t of list) if (t.type === 'out') {
-    if (t.date <= lastDay) week[(parse(t.date).getDay() + 6) % 7] += val(t);
+    week[(parse(t.date).getDay() + 6) % 7] += val(t);
     if (t.note) { const k = t.note.toLowerCase(), n = notes.get(k) || { name: t.note, v: 0, n: 0, t }; n.v += val(t); n.n++; notes.set(k, n); }
     for (const g of t.tags) tags.set(g, (tags.get(g) || 0) + val(t));
   }
   const typical = week.map((v, i) => seen[i] ? v / seen[i] : 0), high = typical.indexOf(Math.max(...typical));
   const byYear = months.length > 24, sparse = months.length > 12, periods = byYear ? [...new Set(months.map(m => m.slice(0, 4)))].map(id => ({ id, tick: id, name: id, from: id + '-01-01', to: id + '-12-31' }))
     : months.map((id, i) => ({ id, tick: sparse ? (i % 3 ? '' : show(id, { month: 'short' })) : innerWidth < 560 && months.length > 6 && (months.length - i) % 2 === 0 ? '' : show(id, { month: 'short' }), name: monthName(id), from: id + '-01', to: id + '-' + daysIn(id) }));
-  const rows = periods.map(p => { const l = list.filter(t => t.date >= p.from && t.date <= p.to); return { ...p, list: l, v: total(l, 'out'), b: total(l, 'in') }; }), unit = byYear ? 'year' : 'month';
+  const rows = periods.map(p => { const l = list.filter(t => t.date >= p.from && t.date <= p.to); return { ...p, to: p.to < end ? p.to : end, list: l, v: total(l, 'out'), b: total(l, 'in') }; }), unit = byYear ? 'year' : 'month';
   const see = f => go('tx', { when: 'custom', from: from + '-01', to: end, ...f }), top = cats.slice(0, 5).map(c => c[0]), once = new Set(), biggest = list.filter(t => t.type === 'out').sort((a, b) => val(b) - val(a)).filter(t => { const k = t.note.toLowerCase(); return !k || !once.has(k) && once.add(k); }).slice(0, 7), common = [...notes.values()].sort((a, b) => b.v - a.v).slice(0, 7);
   const key = (name, cls, style) => el('span', {}, el('i', { class: cls, style }), name), section = (title, sub, ...kids) => el('section', { class: 'rep-box' }, el('div', { class: 'rep-h' }, el('h2', {}, title), sub && (typeof sub === 'string' ? el('p', { class: 'muted' }, sub) : sub)), ...kids);
   const change = (v, b) => { const d = v - b; return !b ? el('span', { class: 'rep-delta' }, 'New') : Math.abs(d) < 0.005 ? el('span', { class: 'rep-delta' }, 'Same') : el('span', { class: 'rep-delta ' + (d > 0 ? 'up' : 'down') }, el('span', { 'aria-hidden': 'true' }, d > 0 ? '▲ ' : '▼ '), el('span', { class: 'sr' }, d > 0 ? 'Up ' : 'Down '), money(Math.abs(d))); };
@@ -2521,7 +2550,8 @@ DRAW.rep = () => {
     tags.size > 0 && section('By tag', 'Bars show the share of all spending.', el('div', { class: 'rep-tags' }, ranked([...tags].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([g, v]) => ['#' + g, '', v, null, () => see({ tag: g })]), spent))),
     section(byYear ? 'Year by year' : 'Month by month', '', el('table', { class: 'rep-months' + ([spent, income, left].some(v => money(v).length > 9) ? ' long' : '') }, el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, byYear ? 'Year' : 'Month'), el('th', { scope: 'col', class: 'num' }, 'Spent'), el('th', { scope: 'col', class: 'num' }, 'Income'), el('th', { scope: 'col', class: 'num' }, 'Left over'), el('th', { class: 'wide', 'aria-hidden': 'true' }))),
       el('tbody', {}, good.map(r => { const n = r.b - r.v; return el('tr', {}, el('td', {}, byYear ? r.name : el('span', {}, show(r.id, { month: 'long' }), el('span', { class: 'yr' }, ' ' + r.id.slice(0, 4)))), el('td', { class: 'num' }, money(r.v)), el('td', { class: 'num' }, money(r.b)), el('td', { class: 'num main' + (n < -0.005 ? ' short' : '') }, money(n)), el('td', { class: 'wide', 'aria-hidden': 'true' }, el('span', { class: 'two-way' }, el('i', { class: n < 0 ? 'neg' : '', style: { width: Math.abs(n) / widest * 50 + '%' } })))); })),
-      el('tfoot', {}, el('tr', {}, el('td', {}, 'Total'), el('td', { class: 'num' }, money(spent)), el('td', { class: 'num' }, money(income)), el('td', { class: 'num main' + (left < -0.005 ? ' short' : '') }, money(left)), el('td', { class: 'wide' })))))];
+      el('tfoot', {}, el('tr', {}, el('td', {}, 'Total'), el('td', { class: 'num' }, money(spent)), el('td', { class: 'num' }, money(income)), el('td', { class: 'num main' + (left < -0.005 ? ' short' : '') }, money(left)), el('td', { class: 'wide' }))))),
+    later && el('p', { class: 'muted' }, 'Items dated after today are not counted here yet.')];
 };
 
 
@@ -2606,7 +2636,7 @@ const FAMILIES = [
   ['tiger', 'save', '#f08a2c', ['Cubbi', 'Stripeguard', 'Tigrand'], 'Guard the door', [30, 90, 365], 'cushion', n => 'Hold ' + n + ' times your daily limit in your accounts.', 'dayLimit'],
   ['hamsa', 'save', '#d9a532', ['Cygni', 'Hamsara', 'Hamsara Prime'], 'Keeper of books', [5, 20, 45], 'cards', n => 'Collect ' + n + ' other cards.']
 ].map(([id, book, color, names, skill, steps, count, how, needs]) => ({ id, book, color, names, skill, steps, count, how, needs }));
-const NEEDS = { dayLimit: 'Set a daily limit first.', weekLimit: 'Set a weekly limit first.', budget: 'Set a monthly budget first.' };
+const NEEDS = { dayLimit: 'Set a daily limit in Budgets first.', weekLimit: 'Set a weekly limit in Budgets first.', budget: 'Set a monthly budget in Budgets first.' };
 const CARDS = FAMILIES.flatMap(f => f.steps.map((goal, i) => ({ id: f.id + '-' + (i + 1), f, stage: i + 1, name: f.names[i], goal }))).map((c, i) => ({ ...c, no: i + 1 }));
 let cardBook = '', opening = false; // opening: play the page turn on the next draw only
 
@@ -4116,7 +4146,7 @@ function txDialog(old, preset = {}) {
   if (!S.main) return CLOUD && (!cloud.ready || cloud.known.size) ? toast('Your data is not open yet, so nothing can be added.') : welcome(); // a new start here would overwrite the real data
   const usable = id => openAccounts(old?.acc).some(a => a.id === id);
   const d = old ? structuredClone(old) : { type: 'out', date: today(), acc: usable(lastAcc) ? lastAcc : openAccounts()[0].id, cat: '', note: '', tags: [], ...preset };
-  let touchedCat = !!old, photo = null, photoGone = false, reading = null, saving = false, touchedTo = !!old, splits = d.splits ? d.splits.map(p => ({ cat: p.cat, amount: String(p.amount) })) : null;
+  let touchedCat = !!old, photo = null, photoGone = false, reading = null, saving = false, toCur = acc(d.to)?.cur, touchedTo = old?.type === 'move' && toCur !== acc(old.acc).cur, splits = d.splits ? d.splits.map(p => ({ cat: p.cat, amount: String(p.amount) })) : null;
   const err = el('p', { class: 'err', role: 'alert', hidden: true }), sym = el('span', { class: 'sym', 'aria-hidden': 'true' });
   const amount = el('input', { type: 'text', id: 'amt', inputmode: 'decimal', placeholder: '0', value: d.amount || '', on: { input: () => { fillTo(); splitNote(); limitNote(); } } });
   const past = [...new Set(S.tx.slice(-400).reverse().map(t => t.note).filter(Boolean))].slice(0, 80);
@@ -4149,6 +4179,7 @@ function txDialog(old, preset = {}) {
   function draw() {
     const move = d.type === 'move', options = k => openAccounts(old?.[k]).map(a => [a.id, a.name + ' (' + a.cur + ')']);
     if (move && (!d.to || d.to === d.acc)) d.to = openAccounts().find(a => a.id !== d.acc)?.id || '';
+    if (acc(d.to)?.cur !== toCur) { toCur = acc(d.to)?.cur; touchedTo = false; } // the amount received was in another currency
     kind.style.setProperty('--kc', { out: 'var(--brand)', in: 'var(--k-in)', move: 'var(--brand2)' }[d.type]);
     sym.textContent = symbol(acc(d.acc).cur);
     typeBox.replaceChildren(seg([['out', 'Spending'], ['in', 'Income'], ...(S.accounts.length > 1 ? [['move', 'Transfer']] : [])], d.type, v => { if (v === d.type) return; d.type = v; err.hidden = true; d.cat = ''; splits = null; touchedCat = false; draw(); typeBox.querySelector('[aria-pressed=true]').focus(); }, { class: 'seg wide', 'aria-label': 'Type' }));
@@ -4219,21 +4250,30 @@ function welcome() {
   const two = () => rank(main.value) > rank(alt.value) ? [main.value, alt.value] : [alt.value, main.value];
   const draw = () => { line.hidden = !main.value || !alt.value || main.value === alt.value; const [a, b] = two(); l.textContent = '1 ' + a + ' ='; after.textContent = b; };
   const fail = (m, n) => { err.textContent = m; err.hidden = false; n.focus(); };
+  let told = loadFailed !== 'full'; // there is no other copy of the old data, so say it once before replacing it
+  const sure = (then, name) => { if (told) return then(); told = true; fail('This replaces your old data. Download it first, or press ' + name + ' again to go on.', saveOld); };
+  const saveOld = btn('Download the old data', async () => { try { await download('jayluy-unreadable-' + today() + '.json', unread, 'application/json'); told = true; err.hidden = true; } catch {} });
   openDialog(el('form', { class: 'dlg', novalidate: true, autocomplete: 'off', on: { submit: e => {
     e.preventDefault(); const m = main.value, a = alt.value, n = readNumber(r.value), b = budget.value.trim() ? readNumber(budget.value) : 0;
     if (!m) return fail('Choose your main currency.', main); if (a === m) return fail('The second currency must be different.', alt);
     if (CLOUD && cloud.known.size && !S.main) return fail('Your data is arriving from your other device. Wait a moment.', main); // a new start here would overwrite it
     if (a && !(n > 0)) return fail('Enter the exchange rate.', r); if (!(b >= 0)) return fail('Enter the budget as a number, such as 500.', budget);
+    const other = savedNow(); if (other) { S = other; opened(); return toast('Opened what you saved in another tab.'); } // a new start here would overwrite it
+    sure(() => {
     S = fresh(); S.main = m; S.budget = b; S.accounts.push({ id: newId(), name: a ? 'Cash ' + m : 'Cash', cur: m, start: 0, closed: false });
     if (a) { S.rates[a] = two()[0] === a ? n : 1 / n; S.accounts.push({ id: newId(), name: 'Cash ' + a, cur: a, start: 0, closed: false }); }
     Object.assign(S, usualLimits(m, S.rates));
-    loadFailed = false; store(); closeDialog(); render();
-  } } }, el('div', { class: 'hello' }, $('scene').content.firstElementChild.cloneNode(true), FX.slot('coin'), el('h2', { id: 'dlgTitle' }, 'Welcome'), el('p', {}, loadFailed ? 'Your saved data could not be read, so a copy was set aside. Restore your latest backup, or start again.' : own ? 'Nothing is saved online yet.' : 'Pick your currency to get started. You can change everything later.')),
+    loadFailed = ''; store(); closeDialog(); render();
+    }, 'Start');
+  } } }, el('div', { class: 'hello' }, $('scene').content.firstElementChild.cloneNode(true), FX.slot('coin'), el('h2', { id: 'dlgTitle' }, 'Welcome'), el('p', {}, loadFailed === 'blocked' ? 'This browser is blocking storage, so nothing you add here will be kept.' : loadFailed === 'aside' ? 'Your saved data could not be read, so a copy was set aside. Restore your latest backup, or start again.' : loadFailed ? 'Your saved data could not be read. Download it first, then restore a backup or start again.' : own ? 'Nothing is saved online yet.' : 'Pick your currency to get started. You can change everything later.')),
+    loadFailed === 'full' && el('div', { class: 'row' }, saveOld),
     own && el('section', { class: 'bring' }, el('h3', {}, 'Already use JayLuy on your computer?'), el('p', {}, 'Bring everything over with your backup file. Its name starts with jayluy-backup and it is usually in your Downloads folder.'), btn('Restore a backup', restore, { class: 'plain bring-go' }), el('p', {}, 'Just restored it on another device? Wait here. It opens by itself.')),
     own && el('h3', { class: 'bring-or' }, 'New to JayLuy? Start from zero'),
     el('ol', { class: 'steps' }, el('li', {}, field('Main currency', main)), el('li', {}, field('Do you also pay in another currency? (optional)', alt), line), el('li', {}, field('Monthly budget (optional)', budget))),
-    foot(err, el('button', { class: own ? 'go zero' : 'go' }, own ? 'Start from zero' : 'Start'), !own && btn('Restore a backup', restore))));
+    foot(err, el('button', { class: own ? 'go zero' : 'go' }, own ? 'Start from zero' : 'Start'), !own && btn('Restore a backup', () => sure(restore, 'Restore a backup')))));
 }
+/** Another tab has started: leave Welcome and show its data. */
+function opened() { loadFailed = ''; $('alert').hidden = true; if ($('dlg').open) closeDialog(); render(); }
 $('dlg').addEventListener('cancel', e => { if (!S.main) e.preventDefault(); });
 
 /* ================= Files ================= */
@@ -4262,7 +4302,7 @@ function restore() {
     for (const t of next.tx) if (t.photo) { if (CLOUD) toast('Restoring photo ' + ++nth + '. Keep this page open.'); const p = isObj(raw.photos) && raw.photos[t.id]; if (typeof p === 'string' && p.startsWith('data:image/')) await putPhoto(t.id, p).catch(() => lost = true); }
     const apply = () => { next.began = S.began || next.began; next.photoIds = { ...next.photoIds, ...S.photoIds }; S = next; }; // receipts already online stay
     if ($('dlg').open) closeDialog();
-    F = noFilter(); picked.clear(); loadFailed = false;
+    F = noFilter(); picked.clear(); loadFailed = ''; if (!S.main) S = savedNow() || S; // started in another tab: keep its Undo
     if (CLOUD) { cloud.moving = true; cloudNote('Saving your restored data online. Keep this page open.'); }
     const had = !!S.main; change(apply, 'Restored ' + next.tx.length + ' transactions' + (lost ? CLOUD ? '. Some receipt photos could not be saved online.' : '. Some photos did not fit.' : ''), had); runRepeating();
   });
@@ -4309,31 +4349,34 @@ function importCsv() {
     const dateCol = find('date', 'time'), sample = rows.map(r => r[dateCol || 0] || ''), usa = sample.some(t => /^\d{1,2}[-/.](1[3-9]|2\d|3[01])[-/.]/.test(t));
     const cols = [['', 'Not in the file'], ...heads.map((h, i) => [String(i), h || 'Column ' + (i + 1)])], must = cols.slice(1);
     const pick = { acc: openAccounts()[0].id, date: dateCol || '0', order: usa ? 'mdy' : 'dmy', out: find('amount', 'debit', 'withdraw', 'paid out', 'money out') || '1', in: find('credit', 'deposit', 'paid in', 'money in'), note: find('note', 'desc', 'detail', 'narrat', 'payee', 'memo'), cat: find('category'), sign: 'signed' };
+    const own = heads.slice(0, 8).join() === 'Date,Type,Category,Note,Tags,Account,Amount,Currency'; // our own spreadsheet says what each row is
     if (pick.in === pick.out) pick.in = '';
     const nums = rows.map(r => readBankAmount(r[pick.out] || '')); if (!nums.some(n => n < 0)) pick.sign = 'out';
     const preview = el('div'), err = el('p', { class: 'err', role: 'alert', hidden: true });
     const read = () => {
       const c = acc(pick.acc).cur, count = new Map(), key = t => [t.date, t.type, t.amount, t.note.toLowerCase()].join('|');
       for (const t of S.tx) if (t.acc === pick.acc) count.set(key(t), (count.get(key(t)) || 0) + 1);
-      const good = []; let bad = 0, dup = 0;
+      const good = []; let bad = 0, dup = 0, moves = 0;
       for (const r of rows) {
+        if (own && r[1] === 'Transfer') { moves++; continue; }
         const date = readBankDate(r[pick.date] || '', pick.order), a = readBankAmount(r[pick.out] || ''), b = pick.in ? readBankAmount(r[pick.in] || '') : NaN;
         let n, type;
         if (pick.in) { if (Math.abs(a) > 0) { n = Math.abs(a); type = 'out'; } else { n = Math.abs(b); type = 'in'; } } else { n = Math.abs(a); type = pick.sign === 'out' || a < 0 ? 'out' : 'in'; }
-        n = round(n, c); if (!date || !(n > 0)) { bad++; continue; }
+        if (own) type = r[1] === 'Income' ? 'in' : 'out';
+        n = round(n, c); if (!date || !(n > 0) || n > 1e13) { bad++; continue; }
         const t = { id: newId(), type, date, amount: n, acc: pick.acc, cat: '', note: pick.note ? (r[pick.note] || '').slice(0, 200) : '', tags: [] }, k = key(t);
         if (count.get(k)) { count.set(k, count.get(k) - 1); dup++; continue; }
-        good.push({ t, cat: pick.cat ? r[pick.cat] : '' });
+        good.push({ t, cat: pick.cat && !(own && r[pick.cat] === 'Uncategorised') ? r[pick.cat] : '' });
       }
-      return { good, bad, dup };
+      return { good, bad, dup, moves };
     };
     const draw = () => {
-      const { good, bad, dup } = read();
-      preview.replaceChildren(el('p', {}, good.length + ' to import' + (dup ? ', ' + dup + ' already recorded' : '') + (bad ? ', ' + bad + ' could not be read' : '') + '.'),
+      const { good, bad, dup, moves } = read();
+      preview.replaceChildren(el('p', {}, good.length + ' to import' + (dup ? ', ' + dup + ' already recorded' : '') + (bad ? ', ' + bad + ' could not be read' : '') + (moves ? ', ' + moves + ' transfers left out' : '') + '.'),
         el('div', { class: 'scroll' }, el('table', {}, el('tbody', {}, good.slice(0, 4).map(({ t }) => el('tr', {}, el('td', {}, show(t.date, { day: 'numeric', month: 'short', year: 'numeric' })), el('td', {}, t.note), el('td', { class: 'num' }, (t.type === 'in' ? 'Income ' : 'Spending ') + money(t.amount, cur(t)))))))));
     };
-    const choose = (label, k, options) => field(label, select(options, pick[k], v => { pick[k] = v; signField.hidden = !!pick.in; draw(); }));
-    const signField = choose('What the amounts mean', 'sign', [['signed', 'Minus is spending, plus is income'], ['out', 'Everything is spending']]); signField.hidden = !!pick.in;
+    const choose = (label, k, options) => field(label, select(options, pick[k], v => { pick[k] = v; signField.hidden = own || !!pick.in; draw(); }));
+    const signField = choose('What the amounts mean', 'sign', [['signed', 'Minus is spending, plus is income'], ['out', 'Everything is spending']]); signField.hidden = own || !!pick.in;
     openDialog(el('form', { class: 'dlg', novalidate: true, on: { submit: e => {
       e.preventDefault(); const { good } = read(); if (!good.length) { err.textContent = 'There is nothing to import with these choices.'; err.hidden = false; return; }
       change(() => { for (const { t, cat } of good) {
@@ -4357,7 +4400,7 @@ addEventListener('keydown', e => {
   if (e.key === '/') { e.preventDefault(); if (page !== 'tx') go('tx', noFilter()); document.querySelector('.search')?.focus(); }
 });
 // Keep two open tabs in step, so one cannot overwrite the other's changes.
-addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { S = clean(JSON.parse(e.newValue)); $('toast').hidden = true; render(); } catch {} }); // an old Undo here would drop the other tab's change
+addEventListener('storage', e => { if (e.key === KEY && e.newValue) try { const first = !S.main; S = clean(JSON.parse(e.newValue)); $('toast').hidden = true; first ? opened() : render(); } catch {} }); // an old Undo here would drop the other tab's change
 let seenDay = today();
 addEventListener('focus', () => { // the page may stay open past midnight
   if (today() === seenDay || !S.main) return;
